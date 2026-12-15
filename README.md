@@ -198,3 +198,11 @@ Useful commands:
 The GitHub Actions workflow runs the suite on pushes and pull requests targeting `master`. Failed runs retain traces, screenshots and video in the `playwright-report` / `test-results` artifacts.
 
 The current suite covers partial loading, the provider-neutral OAuth/PKCE initiation and callback flow (using mocked auth endpoints; it does not perform real Google or GitHub sign-in), authenticated board startup, search, card detail title/priority edits, card creation/deletion, comment submission, cross-column move persistence (by invoking the mocked SortableJS callback), archive/restore, member invitation/removal, viewer-role UI restrictions, board JSON import/export, board switching and dark mode. It does not yet simulate a real pointer-driven drag gesture or verify backend-enforced permissions. Claude, Gemini and Grok MCP integrations have been manually validated against the Render test and homelab deployments; MCP calls are not currently covered by the automated Playwright suite.
+
+## Homelab deployment context
+
+This repository owns the browser frontend. In the homelab, its static copy is served from the shared Pages host at `https://pages.ikoyski.top/kanban/`. The REST backend, shared Auth issuer, API Gateway and Kanban MCP are separate services and separate repositories.
+
+Private deployment owner: `ikoyski/myhomelab`, `pve/prod-pve/` and the host-local `pages/kanban/` directory.
+
+The application repository owns application code and tests; it does not prove the deployed container, image digest, host route or current runtime health. The private homelab repository is the source of truth for deployment definitions. Read its `docs/agent-start-here.md`, `docs/repository-catalog.md`, and the target guest's local README/Compose/Caddy files before changing deployment behavior. If you cannot access that private repository, do not infer private hostnames, addresses, ports, mounts, credentials or live status. Ask for authorized context. Never publish private host mappings, OAuth identifiers, user allowlists, credentials, certificates or tunnel tokens here.
