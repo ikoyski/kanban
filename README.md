@@ -83,7 +83,7 @@ Free online Kanban board for planning work, tracking tasks and keeping your team
 
 `src/js/config.js` is the single source of truth for frontend environment endpoints and the OAuth callback URL. It selects configuration by the exact frontend hostname:
 
-- GitHub Pages (`pages.ikoyski.top`) uses the homelab API Gateway and auth server, with callback `/kanban/kanban.html`.
+- The homelab shared Pages frontend (`https://pages.ikoyski.top/kanban/`) uses the homelab API Gateway and auth server, with callback `/kanban/kanban.html`.
 - Render (`webtools-test-kanban.onrender.com`) uses the Render test API Gateway and auth server, with callback `/kanban.html`.
 - Local development (`localhost` and `127.0.0.1`) retains the existing production API/auth endpoints and resolves the callback against the local origin.
 
