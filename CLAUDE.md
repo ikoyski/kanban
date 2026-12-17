@@ -47,7 +47,7 @@ The project is a vanilla JavaScript implementation of a Kanban board using ES6 m
 
 ### Frontend Environment Configuration
 - Keep all frontend environment-specific API, auth and OAuth callback values in `src/js/config.js`.
-- GitHub Pages uses `https://api.ikoyski.top/kanban-backend` and `https://auth.ikoyski.top`; the Render test frontend uses the corresponding `webtools-test-*` services.
+- The homelab shared Pages frontend uses `https://api.ikoyski.top/kanban-backend` and `https://auth.ikoyski.top`; the Render test frontend uses the corresponding `webtools-test-*` services.
 - The Pages callback path is `/kanban/kanban.html`; the Render callback path is `/kanban.html`. Local development resolves `/kanban.html` against its local origin.
 - `redirectUri()` in `auth.js` must return `config.redirectUri` directly. Do not derive callback URLs elsewhere or add hostname checks to `api.js` or `auth.js`.
 
